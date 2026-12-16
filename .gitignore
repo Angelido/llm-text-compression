@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Corpus data is rebuilt locally (see corpus/README.md); only scripts and docs are tracked
+corpus/**
+!corpus/
+!corpus/README.md
+!corpus/*.py
+
+# Generated at runtime
+outputs/
+results/
+logs/
+nohup.out
