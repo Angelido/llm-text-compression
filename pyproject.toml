@@ -20,17 +20,13 @@ lora = ["peft>=0.14.0"]
 plot = ["matplotlib>=3.8", "pandas>=2.0", "pillow>=10.0"]
 rans = ["constriction==0.4.2"]
 
-[tool.uv]
-package = false
-
 [dependency-groups]
 dev = [
     "pytest>=8.0",
 ]
 
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["src"]
+[tool.uv]
+package = false
 
 [[tool.uv.index]]
 name = "pytorch-cu118"
@@ -45,3 +41,7 @@ torch = [
 [tool.uv.extra-build-dependencies]
 autoawq = ["torch"]
 auto-gptq = ["torch"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
