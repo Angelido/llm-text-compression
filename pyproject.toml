@@ -1,0 +1,47 @@
+[project]
+name = "llm-text-compression"
+version = "0.1.0"
+description = "Lossless text compression with large language models (rank coding and arithmetic coding)."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "torch==2.7.1",
+    "transformers==5.9.0",
+    "zstandard==0.25.0",
+    "tqdm==4.67.3",
+    "datasets>=4.8.5",
+]
+
+[project.optional-dependencies]
+bnb  = ["bitsandbytes>=0.43.0", "accelerate>=1.1.0"]
+awq  = ["autoawq>=0.2.0"]
+gptq = ["auto-gptq>=0.7.0"]
+lora = ["peft>=0.14.0"]
+plot = ["matplotlib>=3.8", "pandas>=2.0", "pillow>=10.0"]
+rans = ["constriction==0.4.2"]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[[tool.uv.index]]
+name = "pytorch-cu118"
+url = "https://download.pytorch.org/whl/cu118"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu118", marker = "sys_platform == 'linux'" },
+]
+
+[tool.uv.extra-build-dependencies]
+autoawq = ["torch"]
+auto-gptq = ["torch"]
