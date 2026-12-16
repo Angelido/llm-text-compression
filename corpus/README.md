@@ -109,9 +109,17 @@ Wikipedia XML dump (March 2006). It is the standard input of the
 Hutter Prize, so results on it are directly comparable with classic compressors.
 It is freely downloadable, with no account or token.
 
-The Quick start downloads it with `curl` and takes the **first 10 MiB**, i.e.
-10 × 1024 × 1024 = 10,485,760 bytes: `head -c` copies an exact number of bytes from the start
-of the file.
+### Download and take the first 10 MiB
+
+The 10 MiB version is the **first 10 MiB** of enwik8, i.e. 10 × 1024 × 1024 = 10,485,760 bytes;
+`head -c` copies an exact number of bytes from the start of the file:
+
+```bash
+mkdir -p corpus/text
+curl -L -o corpus/text/enwik8.zip http://mattmahoney.net/dc/enwik8.zip
+unzip -o corpus/text/enwik8.zip -d corpus/text                   # corpus/text/enwik8 (100,000,000 bytes)
+head -c 10485760 corpus/text/enwik8 > corpus/text/enwik8_10Mb   # first 10 MiB
+```
 
 ### Check
 
@@ -162,6 +170,11 @@ why the corpora are rebuilt by script and not redistributed with this repository
 Built by `build_code_corpus.py` from `bigcode/the-stack-smol` (a ~0.1% sample of The Stack,
 10,000 random files per language) in **10 languages**.
 
+```bash
+uv run corpus/build_code_corpus.py --revision 4a6938ce94446f324c6629e7de00ac591710044b          # 10 MiB
+uv run corpus/build_code_corpus.py --revision 4a6938ce94446f324c6629e7de00ac591710044b --full   # 10 and 100 MiB
+```
+
 - **Output:** `corpus/code/concat/source_code_mixed.txt` (10 MiB version, all languages), plus
   `corpus/code/<lang>/` (individual files), `corpus/code/concat/<lang>.txt`
   (~1 MB per language), `corpus/code/archive/` and `corpus/code/metadata.json`.
@@ -175,6 +188,11 @@ Built by `build_code_corpus.py` from `bigcode/the-stack-smol` (a ~0.1% sample of
 
 Built by `build_structured_corpus.py` from `bigcode/the-stack` in 10 formats (see the composition
 table above).
+
+```bash
+uv run corpus/build_structured_corpus.py --revision 153f6301d232928d7f90d09b37fceb4fadc2c950          # 10 MiB
+uv run corpus/build_structured_corpus.py --revision 153f6301d232928d7f90d09b37fceb4fadc2c950 --full   # 10 and 100 MiB
+```
 
 - **Output:** `corpus/structured/concat/structured_data_mixed.txt` (10 MiB version, the ten
   formats in random order), plus the same layout as the code corpus under
@@ -252,9 +270,6 @@ The 1 MB subsets are derived from the 10 MB files, so check those first.
 
 ## Advanced
 
-<details>
-<summary>Dataset revisions, build options and a harmless warning</summary>
-
 ### Pinning a dataset revision
 
 The Stack is updated to honor removal requests, so a revision should always be pinned and
@@ -293,8 +308,6 @@ UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to 
 
 It can be ignored. Streaming with `datasets` may leave background threads alive, so the scripts
 exit right after writing all files, which are already complete and closed at that point.
-
-</details>
 
 ## Licenses and citation
 
