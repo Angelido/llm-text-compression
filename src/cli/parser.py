@@ -336,13 +336,14 @@ def build_parser() -> argparse.ArgumentParser:
         )
     )
     parser.add_argument(
-        "--windows-size", "-w",
+        "--chunk-size", "--windows-size", "-w",
         type=int,
         default=512,
         dest="window_size",
         help=(
-            "Maximum number of tokens for each window. "
-            "Default: 512."
+            "Number of tokens in each chunk (window); every chunk is "
+            "predicted independently. '--windows-size' is accepted as an "
+            "alias. Default: 512."
         )
     )
     parser.add_argument(
@@ -376,7 +377,7 @@ def build_parser() -> argparse.ArgumentParser:
         help=(
             "Fixed number of raw context tokens to keep at the start of each "
             "window (not encoded). 0 = encode all tokens (BOS serves as context). "
-            "Must be >= 0 and < --windows-size. "
+            "Must be >= 0 and < --chunk-size. "
             "Mutually exclusive with --mask-ratio."
         )
     )

@@ -439,7 +439,7 @@ def _validate_args_ac(
     # Compression-mode parameter checks
     if args.compress:
         if args.window_size <= 0:
-            parser.error(f"--windows-size must be > 0, got {args.window_size}.")
+            parser.error(f"--chunk-size must be > 0, got {args.window_size}.")
         if getattr(args, "ac_total", 1 << 23) < 1:
             parser.error(f"--ac-total must be a positive integer, got {args.ac_total}.")
         context_tokens = getattr(args, "context_tokens", None)
@@ -450,7 +450,7 @@ def _validate_args_ac(
                 parser.error(f"--context-tokens must be >= 0, got {context_tokens}.")
             if context_tokens >= args.window_size:
                 parser.error(
-                    f"--context-tokens ({context_tokens}) must be < --windows-size ({args.window_size})."
+                    f"--context-tokens ({context_tokens}) must be < --chunk-size ({args.window_size})."
                 )
         else:
             if not (0.0 < args.mask_ratio <= 1.0):
@@ -628,6 +628,7 @@ def validate_args(
             "--dtype": "dtype",
             "--quantization": "quantization",
             "-q": "quantization",
+            "--chunk-size": "window_size",
             "--windows-size": "window_size",
             "-w": "window_size",
             "--batch-size": "batch_size",
@@ -1084,7 +1085,7 @@ def validate_args(
                 parser.error(f"--context-tokens must be >= 0, got {context_tokens}.")
             if context_tokens >= args.window_size:
                 parser.error(
-                    f"--context-tokens ({context_tokens}) must be < --windows-size ({args.window_size})."
+                    f"--context-tokens ({context_tokens}) must be < --chunk-size ({args.window_size})."
                 )
         else:
             if not (0.0 < args.mask_ratio <= 1.0):
