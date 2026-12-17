@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "llm-text-compression: Lossless Text Compression with Large Language Models"
+abstract: >-
+  Lossless text compressor that uses a causal large language model as a
+  probabilistic predictor, with a rank-coding pipeline and an
+  arithmetic-coding pipeline (range coder and rANS), seek tables for random
+  access, and scripts to reproduce the experiments of the accompanying paper.
+authors:
+  - family-names: Nardone
+    given-names: Angelo
+    orcid: "https://orcid.org/0009-0006-2068-5934"
+    affiliation: "University of Pisa"
+repository-code: "https://github.com/Angelido/llm-text-compression"
+license: MIT
+version: 0.1.0
+keywords:
+  - lossless compression
+  - large language models
+  - arithmetic coding
+  - rank coding
+  - text compression
