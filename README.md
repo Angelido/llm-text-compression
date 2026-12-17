@@ -83,6 +83,17 @@ uv sync --extra rans        # the rANS coder is the default for arithmetic codin
 | `awq`, `gptq` | `autoawq`, `auto-gptq` | AWQ / GPTQ quantised models |
 | `plot` | `matplotlib`, `pandas`, `pillow` | plotting |
 
+**Without uv.** `requirements.txt` is exported from `uv.lock` (same pinned versions, with the
+`rans` extra) and also points pip to the PyTorch CUDA 11.8 index:
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+pip install "peft>=0.14.0"      # optional extras, e.g. for LoRA
+```
+
+Then replace `uv run` with `python` in the commands below.
+
 ### Hardware
 
 - **GPU:** an NVIDIA GPU with a driver that supports **CUDA 11.8** (the PyTorch build pinned on
@@ -318,7 +329,7 @@ llm-text-compression/
 ├── scripts/                 experiment scripts: grid search, round trips, sanity check (see scripts/README.md)
 ├── assets/                  figures used in this README
 ├── .github/workflows/       continuous integration
-├── pyproject.toml, uv.lock  dependencies
+├── pyproject.toml, uv.lock  dependencies (requirements.txt for pip)
 └── CITATION.cff             citation metadata
 ```
 
