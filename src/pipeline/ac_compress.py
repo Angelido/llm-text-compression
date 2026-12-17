@@ -1103,7 +1103,7 @@ def ac_compress(args: Any) -> tuple[bool, dict[str, float]]:
           mask_ratio (optional, defaults to 1.0),
           ac_total   (optional, defaults to DEFAULT_TOTAL),
           stats      (optional bool, defaults to False),
-          stats_dir  (optional str,  defaults to './stats').
+          stats_dir  (optional str,  defaults to './results/stats').
 
     Returns
     -------

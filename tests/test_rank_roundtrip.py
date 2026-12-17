@@ -70,7 +70,7 @@ def _compress_args(input_path: Path, output_path: Path, **overrides) -> argparse
         random_access=False,
         show_progress=False,
         stats=False,
-        stats_dir="./stats",
+        stats_dir="./results/stats",
         compile=False,
         flash_attention=False,
         kv=False,

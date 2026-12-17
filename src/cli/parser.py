@@ -149,11 +149,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--stats-dir",
         type=str,
-        default="./stats",
+        default="./results/stats",
         dest="stats_dir",
         help=(
             "Directory for statistics output files. "
-            "Default: './stats'."
+            "Default: './results/stats'."
         )
     )
     parser.add_argument(
@@ -289,23 +289,23 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--tokenizer-name",
         type=str,
-        default="meta-llama/Llama-3.1-8B",
+        default="meta-llama/Llama-3.2-1B",
         dest="tokenizer_name",
         help=(
             "Name or path of the tokenizer to use (HuggingFace Hub ID or "
-            "local directory). Default: 'meta-llama/Llama-3.1-8B'."
+            "local directory). Default: 'meta-llama/Llama-3.2-1B'."
         )
     )
     parser.add_argument(
         "--model-name",
         type=str,
-        default="meta-llama/Llama-3.1-8B",
+        default="meta-llama/Llama-3.2-1B",
         dest="model_name",
         help=(
             "Name or path of the causal language model to use (HuggingFace "
             "Hub ID or local directory). For quantized models (AWQ, GPTQ) "
             "supply the quantized checkpoint path here. "
-            "Default: 'meta-llama/Llama-3.1-8B'."
+            "Default: 'meta-llama/Llama-3.2-1B'."
         )
     )
     parser.add_argument(
