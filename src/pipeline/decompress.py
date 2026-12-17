@@ -798,14 +798,12 @@ def decompress(args: argparse.Namespace) -> tuple[bool, dict[str, float]]:
         logging.debug("Selected device: %s", device)
 
         phase_start = timing_now()
-        _attn_impl = "flash_attention_2" if getattr(args, "flash_attention", False) else None
         tokenizer, model = select_tokenizer_and_model(
             metadata["tokenizer_name"],
             metadata["model_name"],
             metadata["dtype_name"],
             quantization=metadata["quantization"],
             trust_remote_code=args.trust_remote_code,
-            attn_implementation=_attn_impl,
         )
 
         if metadata["uses_bos_prefix_for_full_mask"]:

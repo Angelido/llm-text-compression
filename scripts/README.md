@@ -111,7 +111,7 @@ Main options (all lists are space-separated and swept):
 | Outer compressor | `--compressors "none zstd lzma ..."`, `--compressor-level` |
 | AC coder | `--ac-coders "range rans"`, `--ac-total` |
 | LoRA | `--loras "none r8"`, `--lora-epochs`, `--lora-lr`, `--lora-train-file`, ... |
-| Inference | `--kv`, `--dtype`, `--quantization`, `--compile`, `--flash-attention` |
+| Inference | `--kv`, `--dtype`, `--quantization`, `--compile` |
 | Labels | `--experiment NAME` (written to the `experiment` CSV column) |
 
 The full list is in the header of the script. Run names follow

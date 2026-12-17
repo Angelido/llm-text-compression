@@ -71,7 +71,6 @@ def _args(**kwargs) -> argparse.Namespace:
         show_progress=False,
         stats=False,
         compile=False,
-        flash_attention=False,
         lora_train=False,
         lora_path=None,
         lora_only=False,

@@ -700,21 +700,6 @@ def build_parser() -> argparse.ArgumentParser:
             "Most beneficial for large inputs with many windows."
         )
     )
-    parser.add_argument(
-        "--flash-attention",
-        action="store_true",
-        dest="flash_attention",
-        help=(
-            "Use Flash Attention 2 for the model forward pass "
-            "(attn_implementation='flash_attention_2'). "
-            "Prerequisites: CUDA device, float16 or bfloat16 dtype, and the "
-            "'flash-attn' package installed. "
-            "For the rank pipeline, pass this flag to BOTH compress and decompress "
-            "so both sides use identical attention implementations and produce "
-            "bit-exact logits. "
-            "Not applicable to the AC pipeline (always uses eager attention)."
-        )
-    )
 
     # -------------------------------------------------------------------------
     # LoRA fine-tuning flags (compression only)

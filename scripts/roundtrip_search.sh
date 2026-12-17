@@ -96,7 +96,6 @@
 # ── Model optimization ────────────────────────────────────────────────────────
 #   --kv                           use symmetric KV-cache pipeline     (flag)
 #   --compile                      torch.compile(reduce-overhead)      (flag)
-#   --flash-attention              Flash Attention 2                   (flag)
 #   --masked-tokens-block-size N   rank computation block size         (default: 512)
 #
 # ── Output ───────────────────────────────────────────────────────────────────
@@ -178,7 +177,6 @@ LORA_SAMPLE=""         # empty = use full text
 # ── Model optimization flags ──────────────────────────────────────────────────
 USE_KV=false
 USE_COMPILE=false
-USE_FLASH_ATTN=false
 MASKED_TOKENS_BLOCK_SIZE=""    # empty = use default (512)
 
 # ── Output paths ──────────────────────────────────────────────────────────────
@@ -280,7 +278,6 @@ while [[ $# -gt 0 ]]; do
         # Model optimization
         --kv)                     USE_KV=true;                   shift 1 ;;
         --compile)                USE_COMPILE=true;              shift 1 ;;
-        --flash-attention)        USE_FLASH_ATTN=true;           shift 1 ;;
         --masked-tokens-block-size) MASKED_TOKENS_BLOCK_SIZE="$2"; shift 2 ;;
         # Output
         --out-dir)                OUT_DIR="$2";                  shift 2 ;;
@@ -400,7 +397,7 @@ printf "  Input      : %s  (%s bytes)\n" "$INPUT" "$INPUT_BYTES"
 printf "  Model      : %s\n" "$MODEL"
 printf "  Tokenizer  : %s\n" "${TOKENIZER:-"(same as model)"}"
 printf "  dtype=%-10s  quant=%-8s  device=%s:%s\n" "$DTYPE" "$QUANTIZATION" "$DEVICE" "$GPU_ID"
-printf "  KV=%-5s  compile=%-5s  flash_attn=%-5s\n" "$USE_KV" "$USE_COMPILE" "$USE_FLASH_ATTN"
+printf "  KV=%-5s  compile=%-5s\n" "$USE_KV" "$USE_COMPILE"
 printf "  Pipelines  : [%s]\n" "$PIPELINES"
 printf "  Masking    : [%s]\n" "$MASKING_SPECS"
 printf "  LoRA       : [%s]  epochs=[%s]  lr=%s  targets=%s\n" "$LORAS" "$LORA_EPOCHS" "$LORA_LR" "$LORA_TARGETS"
@@ -503,7 +500,6 @@ run_one() {
     $TRUST_REMOTE_CODE && model_opt_flags+=(--trust-remote-code)
     $USE_KV            && model_opt_flags+=(--kv)
     $USE_COMPILE       && model_opt_flags+=(--compile)
-    $USE_FLASH_ATTN    && model_opt_flags+=(--flash-attention)
     $SEEK_TABLE        && model_opt_flags+=(--random-access)
     [[ -n "$MASKED_TOKENS_BLOCK_SIZE" ]] && model_opt_flags+=(--masked-tokens-block-size "$MASKED_TOKENS_BLOCK_SIZE")
     [[ -n "$COMPRESSOR_LEVEL" ]]         && model_opt_flags+=(--level "$COMPRESSOR_LEVEL")
