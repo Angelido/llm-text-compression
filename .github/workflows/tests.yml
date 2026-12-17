@@ -22,7 +22,18 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12"]
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses SHA-256 object names, which actions/checkout cannot
+      # fetch (it initialises a SHA-1 repository). Check out the commit by hand.
+      - name: Checkout (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}"
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $auth" \
+            fetch -q --depth 1 origin "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
 
       - uses: astral-sh/setup-uv@v6
 
