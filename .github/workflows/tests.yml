@@ -1,0 +1,33 @@
+name: tests
+
+# Lightweight CI: runs the tests that need neither PyTorch nor a GPU
+# (encoders, file formats, configuration). Tests that import torch or
+# transformers are reported as skipped by tests/conftest.py.
+# See tests/README.md for the full suite.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Run lightweight tests
+        run: |
+          uv run --no-project --isolated --python ${{ matrix.python-version }} \
+            --with pytest --with zstandard --with tqdm --with numpy \
+            pytest -rs
