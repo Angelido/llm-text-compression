@@ -20,5 +20,6 @@ corpus/**
 # Generated at runtime
 outputs/
 results/
+stats/
 logs/
 nohup.out
