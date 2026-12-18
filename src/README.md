@@ -51,7 +51,8 @@ file header.
 |---|---|---|
 | `-C` / `-D` / `-L`, `--list` | compress / decompress / list the contents of a `.llma` archive | required |
 | `--ac` | use the arithmetic-coding pipeline (also needed with `-D`) | off |
-| `--model-name`, `--tokenizer-name` † | any Hugging Face causal LM, or a local path ([Models](../README.md#models)) | `meta-llama/Llama-3.2-1B` |
+| `--model-name` † | any Hugging Face causal LM, or a local path ([Models](../README.md#models)) | `meta-llama/Llama-3.2-1B` |
+| `--tokenizer-name` † | tokenizer, only if it differs from the model | same as `--model-name` |
 | `--dtype` † | `bfloat16`, `float16`, `float32` | `bfloat16` |
 | `-q`, `--quantization` † | `none`, `4bit`, `8bit` (`--extra bnb`), `awq`, `gptq` | `none` |
 | `-d`, `--device` † | `cuda`, `mps`, `cpu`, `auto` | automatic |

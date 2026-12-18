@@ -48,10 +48,21 @@ _TOOL_VERSION = "0.1.0"
 _FORMAT_VERSION = 11
 
 
+class _CompressorArgumentParser(argparse.ArgumentParser):
+    """ArgumentParser that fills defaults depending on other options."""
+
+    def parse_known_args(self, args=None, namespace=None):
+        namespace, extras = super().parse_known_args(args, namespace)
+        # The tokenizer defaults to the model: --model-name alone is enough.
+        if getattr(namespace, "tokenizer_name", None) is None:
+            namespace.tokenizer_name = getattr(namespace, "model_name", None)
+        return namespace, extras
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build and return the fully configured CLI argument parser."""
 
-    parser = argparse.ArgumentParser(
+    parser = _CompressorArgumentParser(
         description=(
             "Compress or decompress a corpus file using a Large Language "
             "Model (LLM)."
@@ -289,11 +300,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--tokenizer-name",
         type=str,
-        default="meta-llama/Llama-3.2-1B",
+        default=None,
         dest="tokenizer_name",
         help=(
             "Name or path of the tokenizer to use (HuggingFace Hub ID or "
-            "local directory). Default: 'meta-llama/Llama-3.2-1B'."
+            "local directory). Default: the same as '--model-name'."
         )
     )
     parser.add_argument(

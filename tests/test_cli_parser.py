@@ -24,6 +24,16 @@ def test_default_model_and_tokenizer():
     assert args.tokenizer_name == "meta-llama/Llama-3.2-1B"
 
 
+def test_tokenizer_follows_model():
+    assert _parse("--model-name", "gpt2").tokenizer_name == "gpt2"
+
+
+def test_explicit_tokenizer_is_kept():
+    args = _parse("--model-name", "my-model", "--tokenizer-name", "my-tokenizer")
+    assert args.model_name == "my-model"
+    assert args.tokenizer_name == "my-tokenizer"
+
+
 def test_default_paths():
     args = _parse()
     assert args.output_dir == "./outputs"
