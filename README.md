@@ -211,7 +211,7 @@ llm-text-compression/
 │   └── utils/               model loading, LoRA, statistics, CSV logging
 ├── tests/                   unit and round-trip tests (see tests/README.md)
 ├── corpus/                  scripts to rebuild the datasets (see corpus/README.md)
-├── scripts/                 experiment scripts: grid search, round trips, sanity check (see scripts/README.md)
+├── scripts/                 experiment scripts: grid search, round trips, sanity checks (see scripts/README.md)
 ├── assets/                  figures used in this README
 ├── .github/workflows/       continuous integration
 ├── pyproject.toml, uv.lock  dependencies (requirements.txt for pip)
@@ -227,7 +227,8 @@ statistics go to `results/`.
    see [`corpus/README.md`](corpus/README.md).
 2. **Run the experiments** with the scripts in [`scripts/`](scripts/README.md): `grid_search.sh`
    for compression ratios and times, `roundtrip_search.sh` for decompression times and random
-   access, `sanity_check.sh` to verify that every configuration is lossless.
+   access, `sanity_check.sh` and `sanity_check_archive.sh` to verify that every configuration, and every
+   archive operation, is lossless.
 
 ```bash
 source scripts/experiments_env.sh

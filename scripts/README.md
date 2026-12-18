@@ -1,7 +1,7 @@
 # Experiment scripts
 
 Shell scripts to run the experiments of the paper: compression grid searches, full
-compress → decompress round trips, a lossless correctness suite and a cross-GPU
+compress → decompress round trips, two lossless correctness suites and a cross-GPU
 portability test. They are thin wrappers around `src/main.py` and are run from the
 **repository root**.
 
@@ -11,6 +11,7 @@ portability test. They are thin wrappers around `src/main.py` and are run from t
 | `grid_search.sh` | compression only, over a grid of parameters | compression ratios and compression times |
 | `roundtrip_search.sh` | compression + decompression + byte-exact check, optional partial decoding | decompression times, random access, lossless proof |
 | `sanity_check.sh` | fixed suite of 51 lossless checks | run after every change to the codec |
+| `sanity_check_archive.sh` | fixed suite of 14 lossless checks on `.llma` archives | run after every change to the archive code |
 | `xgpu_test.sh` | compress on one GPU, decompress on others | bit-exact portability across GPUs |
 | `xgpu_check.sh` | decompress given files on one GPU and compare | helper of `xgpu_test.sh`, also usable alone |
 
@@ -25,9 +26,9 @@ portability test. They are thin wrappers around `src/main.py` and are run from t
 |---|---|---|
 | Input text | `--input FILE` (`--inputs "f1 f2"` for several) | `corpus/text/enwik8_1Mb` |
 | Model | `--model NAME` | `meta-llama/Llama-3.2-1B` |
-| Compressed files | `--out-dir DIR` | `outputs/grid`, `outputs/roundtrip`, `outputs/sanity` |
-| Logs | `--log-dir DIR` | `results/logs/grid`, `results/logs/roundtrip`, `results/logs/sanity` |
-| Result CSVs | `--results-dir DIR` | `results/csv/grid_search`, `results/csv/roundtrip`, `results/csv/sanity` |
+| Compressed files | `--out-dir DIR` | `outputs/grid`, `outputs/roundtrip`, `outputs/sanity`, `outputs/sanity_archive` |
+| Logs | `--log-dir DIR` | `results/logs/grid`, `results/logs/roundtrip`, `results/logs/sanity`, `results/logs/sanity_archive` |
+| Result CSVs | `--results-dir DIR` | `results/csv/grid_search`, `results/csv/roundtrip`, `results/csv/sanity`, `results/csv/sanity_archive` |
 | Statistics | `--stats-dir DIR` | `results/stats` |
 | GPU | `--gpu ID` | `0` |
 
@@ -155,6 +156,28 @@ bash scripts/sanity_check.sh --gpu 0 --stop-on-fail            # stop at the fir
 Options: `--input`, `--model`, `--dtype`, `-w/--window-size`, `-b/--batch-size`, the four
 directory options, `--with-stats`, `--progress`, `--stop-on-fail`. A small input (e.g.
 ~100 KB) makes the suite faster.
+
+## `sanity_check_archive.sh`
+
+Lossless correctness suite for multi-file archives (`.llma`), with **14 checks**. It splits
+the input into a 3-file and a 10-file test corpus (written under `--out-dir`) and checks,
+for both rank coding and AC:
+
+- full compress → decompress round trips, with byte-exact `diff` of every file;
+- `--list` and single-file extraction with `--extract-file`, by name and by index;
+- archives with `--kv` and with `--lora-train` (needs `--extra lora`);
+- cross-file batching: a small batch size (`CF_BS=4` in the `CONFIGURE` block) so that each
+  batch mixes windows from different files, followed by extraction of the first, a middle
+  and the last file.
+
+```bash
+bash scripts/sanity_check_archive.sh --gpu 0 --input corpus/text/enwik8_1Mb --model "$M1B"
+bash scripts/sanity_check_archive.sh --gpu 0 --stop-on-fail    # stop at the first failure
+```
+
+Options: `--input`, `--model`, `--tokenizer`, `--dtype`, `-w/--window-size`,
+`-b/--batch-size`, `--out-dir`, `--log-dir`, `--results-dir`, `--progress`, `--stop-on-fail`.
+The exit code is non-zero if any check fails.
 
 ## `xgpu_test.sh` and `xgpu_check.sh`
 
