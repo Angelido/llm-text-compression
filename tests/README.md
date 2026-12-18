@@ -13,8 +13,8 @@ uv run pytest tests/test_core_math.py -q     # a single file
 uv run pytest -k roundtrip                   # tests whose name matches a pattern
 ```
 
-To run only the lightweight tests (encoders, formats, configuration) without installing PyTorch,
-use an isolated environment that ignores the project:
+To run only the lightweight tests (encoders, formats, configuration, command-line parser)
+without installing PyTorch, use an isolated environment that ignores the project:
 
 ```bash
 uv run --no-project --isolated \
@@ -54,7 +54,7 @@ and `TEST_ARCHIVE_MODEL` (`test_archive_roundtrip.py`); the default is `sshleife
 | Arithmetic coding (range coder, rANS, GPU intervals) | `test_rans_batch_encode.py`, `test_interval_capture.py`, `test_ac_attn_sdpa_roundtrip.py` |
 | File formats and seek tables | `test_format_v8.py`, `test_seek_table_llm_format.py`, `test_seek_table_ac_format.py`, `test_archive_file_format.py` |
 | Compression / decompression helpers | `test_compress_helpers.py`, `test_compress_phase6.py`, `test_compress_seek_table.py`, `test_ac_compress_seek_table.py`, `test_decompress_blob.py`, `test_decompress_seek_table.py`, `test_ac_decompress_seek_table.py` |
-| Configuration and CLI validation | `test_config_compressor.py`, `test_config_new_encoders.py`, `test_config_seek_table.py`, `test_compressor_optional.py` |
+| Configuration and command-line options | `test_cli_parser.py`, `test_config_compressor.py`, `test_config_new_encoders.py`, `test_config_seek_table.py`, `test_compressor_optional.py` |
 | End-to-end round-trips (compress → decompress → byte-exact check) | `test_rank_roundtrip.py`, `test_archive_roundtrip.py` |
 
 `conftest.py` adds `src/` to the import path, so tests import modules directly
