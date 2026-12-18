@@ -168,6 +168,7 @@ uv run src/main.py -D --base-dir outputs --input-file my_folder.llma --extract-f
 | `--ac` | arithmetic coding instead of rank coding (also needed with `-D`) | off |
 | `--kv` | KV-cache inference (see [Which pipeline](#which-pipeline-should-i-use)) | off |
 | `--model-name` | any Hugging Face causal LM, or a local path | `meta-llama/Llama-3.2-1B` |
+| `--tokenizer-name` | the model's tokenizer, usually the same name; **set it whenever you change `--model-name`** (it does not follow it) | `meta-llama/Llama-3.2-1B` |
 | `--chunk-size`, `-w` | tokens per chunk; each chunk is predicted independently | 512 |
 | `-b`, `--batch-size` | chunks processed together on the GPU | 32 |
 | `-p`, `--mask-ratio` / `--context-tokens` | how much of each chunk is kept as raw context | 1.0 (none) |
