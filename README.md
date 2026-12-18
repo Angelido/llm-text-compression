@@ -11,6 +11,7 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.7-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Hugging Face](https://img.shields.io/badge/models-Hugging%20Face-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/models?pipeline_tag=text-generation)
 [![Cite](https://img.shields.io/badge/cite-CITATION.cff-blue)](CITATION.cff)
+[![DOI](https://zenodo.org/badge/github/1498435167.svg)](https://doi.org/10.5281/zenodo.25380429)
 
 </div>
 
@@ -250,7 +251,9 @@ available. The CI runs the CPU-only subset on every push; see [`tests/README.md`
 ## Citation
 
 If you use this software, please cite it. GitHub's **"Cite this repository"** button (from
-[`CITATION.cff`](CITATION.cff)) gives the reference in APA and BibTeX:
+[`CITATION.cff`](CITATION.cff)) gives the reference in APA and BibTeX. Every release is archived on
+Zenodo: [10.5281/zenodo.25380429](https://doi.org/10.5281/zenodo.25380429) always points to the
+latest version, and each version has its own DOI on the Zenodo page.
 
 ```bibtex
 @software{nardone_llm_text_compression,
@@ -258,6 +261,7 @@ If you use this software, please cite it. GitHub's **"Cite this repository"** bu
   title   = {llm-text-compression: Lossless Text Compression with Large Language Models},
   url     = {https://github.com/Angelido/llm-text-compression},
   version = {0.1.0},
+  doi     = {10.5281/zenodo.25380429},
   license = {MIT}
 }
 ```

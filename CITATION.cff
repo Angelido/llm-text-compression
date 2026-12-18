@@ -15,6 +15,14 @@ authors:
 repository-code: "https://github.com/Angelido/llm-text-compression"
 license: MIT
 version: 0.1.0
+doi: "10.5281/zenodo.25380429"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25380429"
+    description: "Concept DOI: all versions, resolves to the latest release"
+  - type: doi
+    value: "10.5281/zenodo.25380430"
+    description: "Version 0.1.0"
 keywords:
   - lossless compression
   - large language models
