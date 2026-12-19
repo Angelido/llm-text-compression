@@ -91,7 +91,10 @@ def compress_archive(args) -> tuple[bool, dict]:
     run_id = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
 
     # --- Load model once ---
-    device = select_device(args.device)
+    device = select_device(args.device)  # None (no --device) means "auto"
+    if device is None:
+        logging.error("No suitable device found for archive compression.")
+        return False, {}
     tokenizer, model = select_tokenizer_and_model(
         args.tokenizer_name,
         args.model_name,

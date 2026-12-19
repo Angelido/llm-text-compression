@@ -24,29 +24,38 @@ def apply_model_optimizations(model, args):
 # Device selection
 # ====================================================
 
-def select_device(device_arg: str) -> str | None:
+def auto_device() -> str:
+    """Return the best available device: "cuda", then "mps", then "cpu"."""
+    if torch.cuda.is_available():
+        return "cuda"
+    if (
+        hasattr(torch.backends, "mps")
+        and torch.backends.mps.is_built()
+        and torch.backends.mps.is_available()
+    ):
+        return "mps"
+    return "cpu"
+
+
+def select_device(device_arg: str | None) -> str | None:
     """
     Select the device to use for computation.
 
     Parameters
     ----------
-    device_arg : str
+    device_arg : str | None
         Device requested by the user: "auto", "cpu", "cuda", or "mps".
+        None (option not given) is the same as "auto".
 
     Returns
     -------
     str | None
         The selected device, or None if the requested device is unavailable.
     """
-    if device_arg == "auto":
-        if torch.cuda.is_available():
-            logging.debug("Auto-selected device: cuda")
-            return "cuda"
-        if torch.backends.mps.is_available():
-            logging.debug("Auto-selected device: mps")
-            return "mps"
-        logging.debug("Auto-selected device: cpu")
-        return "cpu"
+    if device_arg is None or device_arg == "auto":
+        device = auto_device()
+        logging.debug("Auto-selected device: %s", device)
+        return device
 
     if device_arg == "cuda":
         if not torch.cuda.is_available():

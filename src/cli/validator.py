@@ -9,7 +9,7 @@ import sys
 import warnings
 from pathlib import Path
 
-import torch
+from utils.model_utils import auto_device
 
 
 # =============================================================================
@@ -375,16 +375,7 @@ def _validate_args_ac(
     # Device
     d = args.device
     if d is None or d == "auto":
-        if torch.cuda.is_available():
-            d = "cuda"
-        elif (
-            hasattr(torch.backends, "mps")
-            and torch.backends.mps.is_built()
-            and torch.backends.mps.is_available()
-        ):
-            d = "mps"
-        else:
-            d = "cpu"
+        d = auto_device()
     resolved_device = d
 
     # Base directory
@@ -667,16 +658,7 @@ def validate_args(
         resolved_device = None
     else:
         if resolved_device is None or resolved_device == "auto":
-            if torch.cuda.is_available():
-                resolved_device = "cuda"
-            elif (
-                hasattr(torch.backends, "mps")
-                and torch.backends.mps.is_built()
-                and torch.backends.mps.is_available()
-            ):
-                resolved_device = "mps"
-            else:
-                resolved_device = "cpu"
+            resolved_device = auto_device()
 
     # Validate the codec name early so that encoding errors surface before any
     # filesystem work is performed.
