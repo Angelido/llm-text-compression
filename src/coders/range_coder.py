@@ -248,10 +248,12 @@ class RangeEncoder:
             self._emit_top_byte()
             self._low = (self._low << 8) & 0xFFFFFFFF
 
-        # Flush the carry buffer.
+        # Flush the carry buffer.  The pending 0xFF bytes are written even
+        # when there is no cache byte (_cache == -1): this happens when the
+        # stream starts with 0xFF, and skipping them would drop real output.
         if self._cache >= 0:
             self._out.append(self._cache)
-            self._out.extend(b'\xff' * self._n_ff)
+        self._out.extend(b'\xff' * self._n_ff)
 
         return bytes(self._out)
 
@@ -272,9 +274,11 @@ class RangeEncoder:
         if top == 0xFF:
             self._n_ff += 1
         else:
+            # Write the pending 0xFF bytes even with no cache byte yet
+            # (_cache == -1, stream starting with 0xFF): they are real output.
             if self._cache >= 0:
                 self._out.append(self._cache)
-                self._out.extend(b'\xff' * self._n_ff)
+            self._out.extend(b'\xff' * self._n_ff)
             self._cache = top
             self._n_ff  = 0
 
