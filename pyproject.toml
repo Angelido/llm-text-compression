@@ -1,6 +1,6 @@
 [project]
 name = "llm-text-compression"
-version = "0.1.0"
+version = "0.1.1"
 description = "Lossless text compression with large language models (rank coding and arithmetic coding)."
 readme = "README.md"
 requires-python = ">=3.11,<3.13"

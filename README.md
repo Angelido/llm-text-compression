@@ -260,7 +260,7 @@ latest version, and each version has its own DOI on the Zenodo page.
   author  = {Nardone, Angelo},
   title   = {llm-text-compression: Lossless Text Compression with Large Language Models},
   url     = {https://github.com/Angelido/llm-text-compression},
-  version = {0.1.0},
+  version = {0.1.1},
   doi     = {10.5281/zenodo.25380429},
   license = {MIT}
 }

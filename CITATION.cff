@@ -14,7 +14,7 @@ authors:
     affiliation: "University of Pisa"
 repository-code: "https://github.com/Angelido/llm-text-compression"
 license: MIT
-version: 0.1.0
+version: 0.1.1
 doi: "10.5281/zenodo.25380429"
 identifiers:
   - type: doi

@@ -44,7 +44,7 @@ def parse_max_rank_argument(value: str) -> int | str:
         raise argparse.ArgumentTypeError("Expected a positive integer or 'auto'.")
     return v
 
-_TOOL_VERSION = "0.1.0"
+_TOOL_VERSION = "0.1.1"
 _FORMAT_VERSION = 11
 
 
